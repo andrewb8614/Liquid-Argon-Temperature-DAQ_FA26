@@ -6,7 +6,7 @@
 
 ### **Project Highlights**
 
-- Built an RTD Array to measure thermal gradient of liquid argon chamber.
+- Built an RTD Array to measure thermal profile of liquid argon chamber.
 
 - Achieved a projected 42% cost reduction ($875 vs. $1,500 for commercial off-the-shelf alternatives).
   
