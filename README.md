@@ -2,21 +2,17 @@
 
 # Overview
 
-## Designed, assembled, and tested a cryogenic temperature DAQ unit capable of submersion in liquid argon (~-186°C) to prevent thermal shock gradient from catastrophically damaging neutrino detection equipment.
+## Designed, assembled, and tested a cryogenic temperature DAQ unit capable of submersion in liquid argon (~-186°C) to prevent thermal shock from damaging neutrino detection equipment.
 
 ### **Project Highlights**
 
-- Built an RTD Array to measure thermal profile of liquid argon chamber.
+- Built an DAQ unit using an RTD Array to monitor thermal profile of liquid argon chamber.
 
 - Achieved a projected 42% cost reduction ($875 vs. $1,500 for commercial off-the-shelf alternatives).
   
 - Integrated Arduino, C++, and Python for data collection and analysis.
 
 - Implemented real-time temperature monitoring and CSV data logging.
-
-- Tested sensor response to changes in depth in liquid argon.
-
-- Evaluated sensor alignment, measurement consistency, and system limitations through experimental testing.
 
 ### **Technologies Used + Skills: Arduino, C++, Python, DAQ Control Scripting, Hardware Construction (Soldering, Wiring), Data Acquisition, Experimental Testing, Plotting, Data Analysis, CSV Logging, RTD Sensors**
 
@@ -38,25 +34,28 @@
 
  ## 1. The Problem
  
-Liquid argon particle detectors used in neutrino research are highly vulnerable to thermal shock. For the target 4-ft cryochamber, **a vertical temperature differential exceeding 20°C across the two ends of the detector chassis could cause catastrophic material failure.**
+Liquid argon particle detectors used in neutrino research are highly vulnerable to thermal shock. One of our detectors was ~4-ft long and in the shape of a rod, which was to be placed upright in a 4-ft liquid argon chamber for experiments. It was known when the detector was built that **a vertical temperature differential exceeding 20°C across the two ends of the detector chassis would result in catastrophic material failure, leading to breakage of the detector rod (causing ~$20,000 in damages)**
 
-**To mitigate this risk, temperature gradients within the cryochamber must be monitored during the filling process.** The goal of this project was to design, build, and test a temperature Data Acquisition (DAQ) rig capable of mapping vertical temperature gradients in real time. **By measuring temperatures at multiple depths, researchers can monitor thermal equilibration and dynamically adjust chamber fill rates to prevent potentially damaging temperature differentials from developing across sensitive equipment.**
+**To mitigate this risk, the vertical temperature gradient within the cryochamber must be monitored during the filling process.** The goal of this project was then to design, build, and test a temperature Data Acquisition (DAQ) rig capable of monitoring the temperature of the chamber at different depths in real time. **By measuring temperatures at different depths, researchers can monitor the thermal profile of the chamber and correspondingly adjust the chamber fill rate.**
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-## 2. Design Considerations & Limitations
+## 2. Design Constraints & Objectives
 
-Design Considerations:
-- The price to beat is about $1500, which would be the cost of buying a similar unit fully made.
+***Constraints:**
+- BOM must be reasonably less than $1,500 (Approximately the cost of buying a similar unit off the shelf).
+- DAQ must fit alongside other equipment in chamber
+- Must be operable in liquid argon temperatures
 
-
-Limitations:
-- **The absolute accuracy of the measurements has not yet been independently verified through calibration** (such as the use of a reference thermometer). Currently, the rig uses the FDQ-30002's native fault-checking functions to flag for faults which could give some insight to when a measurement is completely awry, but not whether a measurement is accurate.
-- However, **the primary objective of this prototype is to monitor relative temperature differences between sensor depths. Consequently, sensor-to-sensor consistency and repeatability are the most important parameters**. If the collected data should ever be used for more than a relative temperature gradient, this will need to be addressed, but **within the constraints of the current objectives, we do not need to emphasize measurement accuracy in our design.**
+Objectives:
+- Display real-time data output
+- Display real-time data plot
+- Log data to file for record keeping.
+- Ensure relative accuracy: The absolute accuracy of the temperature readings was not emphasized as a project objective, only that the sensor readings relative to each other were accurate.
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ## 3. Hardware Design and Construction
 
-I soldered two RTDs to a PCB designed to mount to a secure permanent housing rod (Figure 1.). By mounting two RTDs at the same depth, I can catch imprecise measurements when they occur by comparing the temperature of two parallel readings which should be approximately the same. 
+I soldered two RTDs to a PCB designed to mount to a secure permanent housing rod (Figure 1.). By mounting two RTDs at the same depth, we have a method of checking for measurement precision, since the temperature of two parallel readings should be approximately the same. 
  
 >FIG 1: Up-Close Shot of RTD’s Soldered to the Depth Mount Boards
 <img width="558" height="709" alt="image" src="https://github.com/user-attachments/assets/7b36319f-bee9-4d88-9bc1-321002127bca" />
@@ -66,21 +65,21 @@ I soldered two RTDs to a PCB designed to mount to a secure permanent housing rod
 
 The Playing with Fusion FDQ-30002 RTD Data Acquisition board (Figure 2.) was chosen as the DAQ unit because of its Arduino compatible core, ability to add additional RTD channels through the use of shields, and native fault-checking, live data monitoring, and data logging functions.
   
->FIG 2: Playing with Fusion FDQ-30002. Four Channels Are Supported Without the Use of Shields, as Pictured. For Testing, the Channel Wires are Connected to the Terminals Via Spring Clamps. For a More Permanent Build, the Terminals Can Be Connected to Via SM Soldering. Each Channel Was Wired in a Two Wire Configuration.
+>FIG 2: Playing with Fusion FDQ-30002. Four Channels Are Supported Without the Use of Shields, as Pictured. For Testing, the Channel Wires are Connected to the Terminals Via Spring Clamps. For a More Permanent Build, the Terminals Can Be Connected to Via SM Soldering to the Boards Underside. Each Channel Was Wired in a Two Wire Configuration.
 <img width="4080" height="3060" alt="IMG_20261016_162845174" src="https://github.com/user-attachments/assets/aeec50e9-0373-4647-92da-e8da611731c4" />
 <br>
 <br>
 <br>
 
 
- A single PCB mount containing 2 RTDs was initially tested using a 1-ft strip of scrap cable (Figure 3.). The blue cable is an 8 conductor cable of solid strand, meaning I can route 4 RTDs or two PCBs for each cable I use. Because it had already been vetted for cryogenic liquid temperatures, and because there was a great abundance of it on-site, it was the natural choice for wiring.
+ A single PCB mount containing 2 RTDs was initially tested using a 1-ft strip of scrap cable (Figure 3.). The blue cable is an 8 conductor cable of solid strand, meaning we can route 4 RTDs or two PCBs for each cable used. Because it had already been vetted for cryogenic liquid temperatures, and because there was a great abundance of it on-site, it was the natural choice for wiring.
 >FIG 3: Original Test Setup using 1-ft of Scrap cable
 <img width="975" height="259" alt="image" src="https://github.com/user-attachments/assets/40078acb-0269-4bf0-ac29-372c977bf785" />
 <br>
 <br>
 <br>
 
- After successful tests of wiring with the blue cable at room temperature, the 1-ft cable was replaced by a 6-ft cable for remote collection (Figure 4.).
+ After successful tests of wiring with the blue cable at room temperature, the 1-ft scrap cable was replaced by a 6-ft cable for remote collection (Figure 4.).
 >FIG 4: Sensor and DAQ Rig Expanded to 6-ft Cable Length  
 <img width="975" height="658" alt="image" src="https://github.com/user-attachments/assets/b3a52648-7b16-4a07-9d5b-583df1ffe2fc" />
 <br>
@@ -103,7 +102,7 @@ The Playing with Fusion FDQ-30002 RTD Data Acquisition board (Figure 2.) was cho
 **On-Site Reconfiguration:** 
 - A miscommunication lead me to believe I would be testing my unit in the 4-ft cryochamber. On-site, however, I learned we would be using a smaller ~1.5-ft unit which would only be filled with about 6" of liquid argon.
 - As I had designed the physical hardware with the 4-ft chamber in mind, I'd mounted the RTDs to the scrap PCB about ~1-ft away from its tip (see Fig 5.), which prevented the RTDs from reaching the liquid.
-- Fortunately, since I had used a semi-permanent construction for the prototype, the sensor harness was easily inverted on-site prior to inserting the sensor array within the liquid for data collection (C.f. Figure 5 & Figure 7).
+- Fortunately, since I had used a semi-permanent construction for the prototype (knowing there would need to be iteration after the initial test), the sensor harness was easily inverted on-site prior to inserting the sensor array within the liquid for data collection (C.f. Figure 5 & Figure 7).
 
 >FIG 7: On-Site Reconfiguration. Kapton Tape Was Used to Secure Cable to Array Mount and Prevent Stress on the PCB and Solder Joints
 <img width="975" height="212" alt="image" src="https://github.com/user-attachments/assets/d83ff3b5-50d4-4987-8295-515ce35d04dd" />
@@ -115,16 +114,25 @@ The Playing with Fusion FDQ-30002 RTD Data Acquisition board (Figure 2.) was cho
 
 ## 4. Scripting
 
+The DAQ was to collect data at 3 different time intervals: 
+1.) Every 1/2 second: Data collected and printed to serial monitor
+2.) Every 2 seconds: 1/2 second data averaged and logged to CSV.
+3.) Every 5 seconds: 1/2 second data averaged and used in Python live plot.
+The data was collected and printed every half second 
+
+
 **Arduino Script:** The Arduino-based DAQ firmware included several safeguards and data-handling features:
 
 - **SD Card Detection:** Checks for SD card availability during initialization and alerts the operator if no storage device is detected, preventing data logging from proceeding without available storage.
 - **RTD Fault Monitoring:** Utilizes the DAQ board's fault-detection capabilities to identify sensor faults.
 - **Periodic Data Logging:** Records averaged RTD measurements to CSV at 2-second intervals.
-- **Temperature Averaging:** Calculates additional 5-second averages for temperature monitoring and plotting.
-- **Multi-Channel Acquisition:** Supports simultaneous monitoring of four RTD channels.
+- **Temperature Averaging:** Calculates 5-second averages to give to the Python script for plotting.
+- **Multi-Channel Acquisition:** Supports simultaneous monitoring of four RTD channels, with the option to add more channels later.
 
 **Python Script:** **A Python script was written to communicate with the Arduino script and generate a live plot of the data.**
-- Initial testing of the script revealed good results, however, **the Python script not sufficiently debugged by the time of the initial test, so the 5-second average was instead printed to the console for testing purposes, and the 2-second averages were used as the plotting data post-test (See Sec. Testing & Results).**
+- Initial testing of the script revealed good results, however, **the Python script not sufficiently debugged by the time of the initial test, so the 5-second average was instead printed to the serial monitor for testing purposes, and the 2-second averages were used as the plotting data post-test (See Sec. Testing & Results).**
+
+
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -270,10 +278,10 @@ For instance:
 
 # 9. Conclusion & Final Thoughts
 
-This project successfully demonstrated that a high-stakes engineering challenge can be met with an affordable, custom-built hardware and telemetry solution.
+This project successfully demonstrated that a high-stakes engineering challenge can be met with an affordable, custom-built hardware solution.
 - **High-Stakes Problem Solving:** Designed and built a cryogenic DAQ system to prevent catastrophic 20°C thermal shock in sensitive neutrino detector equipment. 
 - **Cryogenic Reliability:** Demonstrated sub-zero functionality under direct submersion in liquid argon (~-186°C).
 - **Significant Cost Efficiency:** Achieved a projected 42% cost reduction ($875 vs. $1,500 for commercial off-the-shelf alternatives).
 - **Data-Driven Engineering:** Integrated real-time multi-channel logging (Arduino/Python) to observe live thermal equilibration and depth-dependent gradient changes.
 - **Iterative & Honest Prototyping:** Identified critical design insights—such as depth sensitivity and tilt variation—laying down a clear roadmap for vertical alignment and full 20-channel expansion.
-Overall, the prototype proved that custom telemetry can deliver reliable, high-precision thermal monitoring while remaining budget-friendly for lab research.
+Overall, the prototype proved that custom can deliver reliable, high-precision thermal monitoring while remaining budget-friendly for lab research.
