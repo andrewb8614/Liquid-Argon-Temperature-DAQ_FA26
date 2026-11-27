@@ -79,7 +79,7 @@ The Playing with Fusion FDQ-30002 RTD Data Acquisition board (Figure 2.) was cho
 <br>
 <br>
 
- After successful tests of wiring with the blue cable at room temperature, the 1-ft scrap cable was replaced by a 6-ft cable for remote collection (Figure 4.).
+After successful tests of wiring with the blue cable at room temperature, the 1-ft scrap cable was replaced by a 6-ft cable for remote collection (Figure 4.).
 >FIG 4: Sensor and DAQ Rig Expanded to 6-ft Cable Length  
 <img width="975" height="658" alt="image" src="https://github.com/user-attachments/assets/b3a52648-7b16-4a07-9d5b-583df1ffe2fc" />
 <br>
@@ -118,7 +118,7 @@ The DAQ was to collect data at 3 different time intervals:
 1.) Every 1/2 second: Data collected and printed to serial monitor
 2.) Every 2 seconds: 1/2 second data averaged and logged to CSV.
 3.) Every 5 seconds: 1/2 second data averaged and used in Python live plot.
-The data was collected and printed every half second 
+The data was used this way for readability and to smooth out the data for clearer interpretation and plotting.
 
 
 **Arduino Script:** The Arduino-based DAQ firmware included several safeguards and data-handling features:
@@ -147,7 +147,8 @@ The data was collected and printed every half second
  
 Test Objectives:
 - Verify hardware 
-I started by placing the lowest sensor an inch above the liquid. I observed the output monitor and waited for the temperature at each depth to stop changing. The unit was then submerged at different depths relative to the start position. Each time the unit was moved, the time of movement was noted and the depth it was moved by was measured and recorded. This procedure was done repeatedly at various depths. The purpose of this is to not only test the success of the DAQ unit prototype, but to also log data about how quickly the RTDs respond to changes in depth. 
+I started by placing the lowest sensor an inch above the liquid. I observed the output monitor and waited for the temperature at each depth to stop changing. The unit was then submerged at different depths relative to the start position.
+Each time the unit was moved, the time of movement was noted and the depth it was moved by was measured and recorded. This procedure was done repeatedly at various depths. The purpose of this is to not only test the success of the DAQ unit prototype, but to also log data about how quickly the RTDs respond to changes in depth. 
 <br>
 <br>
 <br>
@@ -193,7 +194,7 @@ As mentioned in the Hardware and Test Setup section, two RTDs were mounted to ea
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## 6. Cost Analysis
+## 6. Bill of Materials / Cost Analysis
 
 **Cost Effective** **The price to beat was ~$1500.** Looking at the component list for the proposed final design:
 - DAQ Board: ~120 dollars
@@ -214,7 +215,7 @@ As mentioned in the Hardware and Test Setup section, two RTDs were mounted to ea
 
 
 **Discussion:** 
-These results demonstrate that the prototype can detect temperature changes at different depths during liquid-argon exposure. 
+These results demonstrated successful initial testing, and that the prototype can detect temperature changes at different depths during liquid-argon exposure. 
 - The lower sensors reached a stable reading while the upper sensors remained above the liquid, and the upper sensors subsequently reached a similar stable reading after submersion.
 - This establishes the prototype's basic ability to monitor temperature at multiple depths.
 - Further testing in the full-size cryochamber, particularly with detector equipment installed, would be necessary to validate its ability to monitor vertical thermal gradients under operational conditions.
@@ -222,6 +223,7 @@ These results demonstrate that the prototype can detect temperature changes at d
 **Problems with Current Prototype:**
 - **Conductor Pair Shielding:** The conductor pair shielding was chosen to be left on the wires over the section where the cable's main jacket was removed. While the cable was specifically chosen to withstand liquid argon temperatures, exposure to extreme temperatures appeared to make the metal shielding slightly brittle (see Figure 10.), and over time it possible bits of this shielding will break off.
 - **Non-Intuitive RTD Naming:** The RTDs were wired such that RTD0 and RTD2 were at equivalent depths and RTD1 and RTD3 were at equivalent depths. The live readout, which listed the RTDs in numerical order, consequently had an awkward sequencing (see Figure 8.).
+- **Relative Sensor Accuracy:** The relative accuracy of the measurements has yet to be verified. A temperature thermometer is one method of doing this, although it would raise the BOM total considerably, and would require rather tedious calibration. A method of analyzing the relative sensor accuracy still needs to be developed.
 
 **Ideas for Future Iterations/Solutions to Problems**
 - **Conductor Pair Shielding:** Specialized insulation may be shrunk over the individual shielded conductor pairs to protect the shielding. Alternatively, the shielding may be cut off entirely at the point where the jacket is stripped, although consequences on potential resulting interference will need to be considered.
@@ -260,7 +262,7 @@ Documentation is a quintessential skill as an engineer, as it allows for greater
 **Communication and Design Constraints:** 
 Communication with the physicists who asked me to build the sensor was of utmost importance. Doing so helped me more clearly understand several key details:
 - **Project objectives:** E.g., temperature differential of chamber ends not exceeding 20°C, live plot, live data readout, data logging.
-- **Project constraints:** Budget, physical geometry, precision over accuracy (for this specific project that is, not generally speaking, see sec 2. "Design Considerations & Limitations")
+- **Project constraints:** Budget, physical geometry, relative accuracy over absolute accuracy (for this specific project that is, not generally speaking, see sec 2. "Design Considerations & Limitations")
 Without frequent communication, a project is at risk of over or under-engineering, going out of budget, or just plain not capable of achieving its fundamental requirements.
 
 **Quantitative Measurement:** Upon reflection, a stronger emphasis on quantitative measurement needs to be deployed on future projects. 
@@ -279,9 +281,9 @@ For instance:
 # 9. Conclusion & Final Thoughts
 
 This project successfully demonstrated that a high-stakes engineering challenge can be met with an affordable, custom-built hardware solution.
-- **High-Stakes Problem Solving:** Designed and built a cryogenic DAQ system to prevent catastrophic 20°C thermal shock in sensitive neutrino detector equipment. 
+- **High-Stakes Problem Solving:** Designed and built a cryogenic DAQ system to prevent 20°C thermal shock in sensitive neutrino detector equipment. 
 - **Cryogenic Reliability:** Demonstrated sub-zero functionality under direct submersion in liquid argon (~-186°C).
 - **Significant Cost Efficiency:** Achieved a projected 42% cost reduction ($875 vs. $1,500 for commercial off-the-shelf alternatives).
-- **Data-Driven Engineering:** Integrated real-time multi-channel logging (Arduino/Python) to observe live thermal equilibration and depth-dependent gradient changes.
-- **Iterative & Honest Prototyping:** Identified critical design insights—such as depth sensitivity and tilt variation—laying down a clear roadmap for vertical alignment and full 20-channel expansion.
-Overall, the prototype proved that custom can deliver reliable, high-precision thermal monitoring while remaining budget-friendly for lab research.
+- **Data-Driven Engineering:** Integrated real-time multi-channel logging (Arduino/Python) to observe and analyze live thermal temperature changes.
+- **Iteration & Prototyping:** Identified critical design insights—such as depth sensitivity and tilt variation, laying down a roadmap for future iterations.
+Overall, the project taught me a lot about integrating hardware and software for reliable solutions to real-world engineering problems, while remaining budget-friendly for lab research.
